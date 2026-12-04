@@ -18,7 +18,8 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   });
 
   if (!response.ok) {
-    let payload: any = null;
+    let payload: { error?: string; message?: string } | null = null;
+
 
     try {
       payload = await response.json();
