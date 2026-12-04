@@ -32,7 +32,7 @@ export function createApp(
     });
   }
 
-  const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
+const errorHandler: ErrorRequestHandler = (err, _req, res) => {
     if (err instanceof SyntaxError) {
       res.status(400).json({ errors: ['Request body is not valid JSON'] });
       return;
